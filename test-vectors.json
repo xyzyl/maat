@@ -1,0 +1,890 @@
+﻿{
+  "description": "Deterministic test vectors for cross-language MAAT implementations. All cryptographic values are derived from fixed seeds and timestamps.",
+  "fixed_timestamp_t0": 1767225600,
+  "fixed_timestamp_t0_iso": "2026-01-01T00:00:00Z",
+  "generated_by": "maat-generate-vectors",
+  "maat_version": "0.1.0",
+  "vector_count": 47,
+  "vectors": [
+    {
+      "category": "crypto",
+      "description": "Ed25519 keypair from seed",
+      "expected": {
+        "algorithm": "ed25519",
+        "public_key_b64": "zswVB9wd3XKVlRwpCIjwla25BE0bc9aW5t8GXWg71Pw",
+        "public_key_hex": "cecc1507dc1ddd7295951c290888f095adb9044d1b73d696e6df065d683bd4fc"
+      },
+      "id": "crypto-001",
+      "input": {
+        "seed_hex": "0100000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "category": "crypto",
+      "description": "Ed25519 keypair from second seed",
+      "expected": {
+        "public_key_b64": "a3nFfmoJUjkoLASBjpYRLz8DpAAbqXpWTCOFKj8epfw",
+        "public_key_hex": "6b79c57e6a095239282c04818e96112f3f03a4001ba97a564c23852a3f1ea5fc"
+      },
+      "id": "crypto-002",
+      "input": {
+        "seed_hex": "0200000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "category": "crypto",
+      "description": "SHA-256 of empty string",
+      "expected": {
+        "hash_hex": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "id": "crypto-003",
+      "input": {
+        "data_hex": ""
+      }
+    },
+    {
+      "category": "crypto",
+      "description": "SHA-256 of 'MAAT'",
+      "expected": {
+        "hash_hex": "9306771c5f6a7c9e0b9a101fcbf58923cd53a97ba6b746b45e4c6d7903fd41f1"
+      },
+      "id": "crypto-004",
+      "input": {
+        "data_hex": "4d414154"
+      }
+    },
+    {
+      "category": "crypto",
+      "description": "Ed25519 signature of known message",
+      "expected": {
+        "signature_b64": "PYlA-bGAYhx2dkTw-ze1XmoYzb661JEI7zNOpGU-U7cn8O4BIfhwI_3KabuLY74CK-81-KBEYZPq32qf8Od3CA",
+        "signature_hex": "3d8940f9b180621c767644f0fb37b55e6a18cdbebad49108ef334ea4653e53b727f0ee0121f87023fdca69bb8b63be022bef35f8a0446193eadf6a9ff0e77708",
+        "valid": true
+      },
+      "id": "crypto-005",
+      "input": {
+        "message_hex": "74657374206d657373616765",
+        "seed_hex": "0100000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "category": "scope",
+      "description": "Identical scopes",
+      "expected": {
+        "contained": true
+      },
+      "id": "scope-001",
+      "input": {
+        "child": {
+          "deny": [],
+          "grant": [
+            "finance:payment"
+          ]
+        },
+        "parent": {
+          "deny": [],
+          "grant": [
+            "finance:payment"
+          ]
+        }
+      }
+    },
+    {
+      "category": "scope",
+      "description": "Child narrower than parent",
+      "expected": {
+        "contained": true
+      },
+      "id": "scope-002",
+      "input": {
+        "child": {
+          "deny": [],
+          "grant": [
+            "finance:payment"
+          ]
+        },
+        "parent": {
+          "deny": [],
+          "grant": [
+            "finance"
+          ]
+        }
+      }
+    },
+    {
+      "category": "scope",
+      "description": "Child wider than parent ΓÇö fails",
+      "expected": {
+        "contained": false
+      },
+      "id": "scope-003",
+      "input": {
+        "child": {
+          "deny": [],
+          "grant": [
+            "finance"
+          ]
+        },
+        "parent": {
+          "deny": [],
+          "grant": [
+            "finance:payment"
+          ]
+        }
+      }
+    },
+    {
+      "category": "scope",
+      "description": "Disjoint scopes ΓÇö fails",
+      "expected": {
+        "contained": false
+      },
+      "id": "scope-004",
+      "input": {
+        "child": {
+          "deny": [],
+          "grant": [
+            "travel"
+          ]
+        },
+        "parent": {
+          "deny": [],
+          "grant": [
+            "finance"
+          ]
+        }
+      }
+    },
+    {
+      "category": "scope",
+      "description": "Deep descendant contained",
+      "expected": {
+        "contained": true
+      },
+      "id": "scope-005",
+      "input": {
+        "child": {
+          "deny": [],
+          "grant": [
+            "org:dept:team:project:task"
+          ]
+        },
+        "parent": {
+          "deny": [],
+          "grant": [
+            "org"
+          ]
+        }
+      }
+    },
+    {
+      "category": "scope",
+      "description": "Multiple child grants all covered",
+      "expected": {
+        "contained": true
+      },
+      "id": "scope-006",
+      "input": {
+        "child": {
+          "deny": [],
+          "grant": [
+            "finance:payment",
+            "travel:booking"
+          ]
+        },
+        "parent": {
+          "deny": [],
+          "grant": [
+            "finance",
+            "travel"
+          ]
+        }
+      }
+    },
+    {
+      "category": "scope",
+      "description": "One child grant not covered ΓÇö fails",
+      "expected": {
+        "contained": false
+      },
+      "id": "scope-007",
+      "input": {
+        "child": {
+          "deny": [],
+          "grant": [
+            "finance:payment",
+            "admin:delete"
+          ]
+        },
+        "parent": {
+          "deny": [],
+          "grant": [
+            "finance"
+          ]
+        }
+      }
+    },
+    {
+      "category": "scope",
+      "description": "Empty child always contained",
+      "expected": {
+        "contained": true
+      },
+      "id": "scope-008",
+      "input": {
+        "child": {
+          "deny": [],
+          "grant": []
+        },
+        "parent": {
+          "deny": [],
+          "grant": [
+            "finance"
+          ]
+        }
+      }
+    },
+    {
+      "category": "scope",
+      "description": "Non-empty child in empty parent ΓÇö fails",
+      "expected": {
+        "contained": false
+      },
+      "id": "scope-009",
+      "input": {
+        "child": {
+          "deny": [],
+          "grant": [
+            "finance"
+          ]
+        },
+        "parent": {
+          "deny": [],
+          "grant": []
+        }
+      }
+    },
+    {
+      "category": "scope",
+      "description": "String prefix not scope ancestor ΓÇö fails",
+      "expected": {
+        "contained": false
+      },
+      "id": "scope-010",
+      "input": {
+        "child": {
+          "deny": [],
+          "grant": [
+            "finance"
+          ]
+        },
+        "parent": {
+          "deny": [],
+          "grant": [
+            "fin"
+          ]
+        }
+      }
+    },
+    {
+      "category": "scope",
+      "description": "Parent deny inherited by child",
+      "expected": {
+        "contained": true
+      },
+      "id": "scope-011",
+      "input": {
+        "child": {
+          "deny": [
+            "finance:payment:execute"
+          ],
+          "grant": [
+            "finance:payment"
+          ]
+        },
+        "parent": {
+          "deny": [
+            "finance:payment:execute"
+          ],
+          "grant": [
+            "finance"
+          ]
+        }
+      }
+    },
+    {
+      "category": "scope",
+      "description": "Parent deny NOT inherited ΓÇö fails",
+      "expected": {
+        "contained": false
+      },
+      "id": "scope-012",
+      "input": {
+        "child": {
+          "deny": [],
+          "grant": [
+            "finance:payment"
+          ]
+        },
+        "parent": {
+          "deny": [
+            "finance:payment:execute"
+          ],
+          "grant": [
+            "finance"
+          ]
+        }
+      }
+    },
+    {
+      "category": "scope",
+      "description": "Child avoids denied subtree entirely",
+      "expected": {
+        "contained": true
+      },
+      "id": "scope-013",
+      "input": {
+        "child": {
+          "deny": [],
+          "grant": [
+            "finance:reporting"
+          ]
+        },
+        "parent": {
+          "deny": [
+            "finance:payment"
+          ],
+          "grant": [
+            "finance"
+          ]
+        }
+      }
+    },
+    {
+      "category": "scope",
+      "description": "Child can deny more than parent",
+      "expected": {
+        "contained": true
+      },
+      "id": "scope-014",
+      "input": {
+        "child": {
+          "deny": [
+            "finance:payment:execute",
+            "finance:payment:refund"
+          ],
+          "grant": [
+            "finance:payment"
+          ]
+        },
+        "parent": {
+          "deny": [
+            "finance:payment:execute"
+          ],
+          "grant": [
+            "finance"
+          ]
+        }
+      }
+    },
+    {
+      "category": "scope",
+      "description": "Exact match permitted",
+      "expected": {
+        "permitted": true
+      },
+      "id": "scope-015",
+      "input": {
+        "action_atom": "finance:payment:execute",
+        "scope": {
+          "deny": [],
+          "grant": [
+            "finance:payment:execute"
+          ]
+        }
+      }
+    },
+    {
+      "category": "scope",
+      "description": "Descendant permitted",
+      "expected": {
+        "permitted": true
+      },
+      "id": "scope-016",
+      "input": {
+        "action_atom": "finance:payment:execute",
+        "scope": {
+          "deny": [],
+          "grant": [
+            "finance"
+          ]
+        }
+      }
+    },
+    {
+      "category": "scope",
+      "description": "Not covered ΓÇö denied",
+      "expected": {
+        "permitted": false
+      },
+      "id": "scope-017",
+      "input": {
+        "action_atom": "travel:booking",
+        "scope": {
+          "deny": [],
+          "grant": [
+            "finance"
+          ]
+        }
+      }
+    },
+    {
+      "category": "scope",
+      "description": "Denied by deny list",
+      "expected": {
+        "permitted": false
+      },
+      "id": "scope-018",
+      "input": {
+        "action_atom": "finance:payment:execute",
+        "scope": {
+          "deny": [
+            "finance:payment:execute"
+          ],
+          "grant": [
+            "finance"
+          ]
+        }
+      }
+    },
+    {
+      "category": "scope",
+      "description": "Sibling of denied ΓÇö permitted",
+      "expected": {
+        "permitted": true
+      },
+      "id": "scope-019",
+      "input": {
+        "action_atom": "finance:payment:search",
+        "scope": {
+          "deny": [
+            "finance:payment:execute"
+          ],
+          "grant": [
+            "finance"
+          ]
+        }
+      }
+    },
+    {
+      "category": "scope",
+      "description": "Parent of grant not permitted",
+      "expected": {
+        "permitted": false
+      },
+      "id": "scope-020",
+      "input": {
+        "action_atom": "finance",
+        "scope": {
+          "deny": [],
+          "grant": [
+            "finance:payment"
+          ]
+        }
+      }
+    },
+    {
+      "category": "scope",
+      "description": "Valid simple atom",
+      "expected": {
+        "valid": true
+      },
+      "id": "scope-021",
+      "input": {
+        "atom": "finance:payment:execute"
+      }
+    },
+    {
+      "category": "scope",
+      "description": "Valid single segment",
+      "expected": {
+        "valid": true
+      },
+      "id": "scope-022",
+      "input": {
+        "atom": "finance"
+      }
+    },
+    {
+      "category": "scope",
+      "description": "Valid dotted namespace",
+      "expected": {
+        "valid": true
+      },
+      "id": "scope-023",
+      "input": {
+        "atom": "com.acme.erp:invoice"
+      }
+    },
+    {
+      "category": "scope",
+      "description": "Valid 8 segments (max)",
+      "expected": {
+        "valid": true
+      },
+      "id": "scope-024",
+      "input": {
+        "atom": "a:b:c:d:e:f:g:h"
+      }
+    },
+    {
+      "category": "scope",
+      "description": "Invalid empty",
+      "expected": {
+        "valid": false
+      },
+      "id": "scope-025",
+      "input": {
+        "atom": ""
+      }
+    },
+    {
+      "category": "scope",
+      "description": "Invalid uppercase",
+      "expected": {
+        "valid": false
+      },
+      "id": "scope-026",
+      "input": {
+        "atom": "Finance:Payment"
+      }
+    },
+    {
+      "category": "scope",
+      "description": "Invalid 9 segments",
+      "expected": {
+        "valid": false
+      },
+      "id": "scope-027",
+      "input": {
+        "atom": "a:b:c:d:e:f:g:h:i"
+      }
+    },
+    {
+      "category": "scope",
+      "description": "Invalid empty segment",
+      "expected": {
+        "valid": false
+      },
+      "id": "scope-028",
+      "input": {
+        "atom": "finance::payment"
+      }
+    },
+    {
+      "category": "scope",
+      "description": "Invalid space",
+      "expected": {
+        "valid": false
+      },
+      "id": "scope-029",
+      "input": {
+        "atom": "finance:payment execute"
+      }
+    },
+    {
+      "category": "scope",
+      "description": "Invalid special char",
+      "expected": {
+        "valid": false
+      },
+      "id": "scope-030",
+      "input": {
+        "atom": "finance:payment@x"
+      }
+    },
+    {
+      "category": "delegation",
+      "description": "Root delegation with known seed, nonce, and timestamps",
+      "expected": {
+        "canonical_bytes_hex": "010101cecc1507dc1ddd7295951c290888f095adb9044d1b73d696e6df065d683bd4fc016b79c57e6a095239282c04818e96112f3f03a4001ba97a564c23852a3f1ea5fc000000010000000f66696e616e63653a7061796d656e740000000000000000000000006955b900000000006955c71001000100000000000000000000000000000000000000",
+        "object_id_b64": "pbN_6ERjirQMfEDF8XcXJb_f_kMuR0vEFxIerZaXbGk",
+        "object_id_hex": "a5b37fe844638ab40c7c40c5f1771725bfdffe432e474bc417121ead96976c69",
+        "signature_hex": "c898c11dc30661950b4f188cffe96256e0cb3205bc96e1449e094c5e02901b0e12101e48b0be19ea034ff16633ebba8af6a9424c21a895383c26ef08ea92870e",
+        "type": 1,
+        "version": 1
+      },
+      "id": "deleg-001",
+      "input": {
+        "agent_seed_hex": "0200000000000000000000000000000000000000000000000000000000000000",
+        "max_depth": 1,
+        "nonce_hex": "01000000000000000000000000000000",
+        "not_after": 1767229200,
+        "not_before": 1767225600,
+        "principal_seed_hex": "0100000000000000000000000000000000000000000000000000000000000000",
+        "scope": {
+          "deny": [],
+          "grant": [
+            "finance:payment"
+          ]
+        }
+      }
+    },
+    {
+      "category": "delegation",
+      "description": "Delegation with MaxValue and DomainAllow constraints",
+      "expected": {
+        "canonical_bytes_hex": "010101dadbd184a2d526f1ebdd5c06fdad9359b228759b4d7f79d66689fa254aad8546019be3287795907809407e14439ff198d5bfc7dce6f9bc743cb369146f610b4801000000010000001774726176656c3a626f6f6b696e673a707572636861736500000000000000020100000003555344000000000000c3500203000000010000000f6170692e6169726c696e652e636f6d000000006955b9000000000069570a8000000200000000000000000000000000000000000000",
+        "object_id_hex": "3478fe53cb97d54f9b3f701b7373e64add7f78ed7192e00f3915472d181f7c79",
+        "signature_hex": "dd3d020d3daefbb9f673d60131464746cb7b8656d1f3cac4e361c73bd7e707f9c9377fe8ea0477f015bc9b0bfa72f6f479318d67cb52264558dcd2b208cf5309"
+      },
+      "id": "deleg-002",
+      "input": {
+        "agent_seed_hex": "0400000000000000000000000000000000000000000000000000000000000000",
+        "constraints": [
+          {
+            "amount": 50000,
+            "currency": "USD",
+            "decimals": 2,
+            "type": "max_value"
+          },
+          {
+            "domains": [
+              "api.airline.com"
+            ],
+            "type": "domain_allow"
+          }
+        ],
+        "max_depth": 0,
+        "nonce_hex": "02000000000000000000000000000000",
+        "not_after": 1767312000,
+        "not_before": 1767225600,
+        "principal_seed_hex": "0300000000000000000000000000000000000000000000000000000000000000",
+        "scope": {
+          "deny": [],
+          "grant": [
+            "travel:booking:purchase"
+          ]
+        }
+      }
+    },
+    {
+      "category": "delegation",
+      "description": "Delegation with deny list",
+      "expected": {
+        "canonical_bytes_hex": "010101f4bd46521ce7b57899ae6f4ca09eddec689327a86a2232d4a3f2a4f39ac68a9e0134790764308e0b7b5f7cc9d5cdd29845fd82a03df53d2cffef3c0228547487c5000000010000000766696e616e6365000000010000001766696e616e63653a7061796d656e743a6578656375746500000000000000006955b900000000006955c71000000300000000000000000000000000000000000000",
+        "object_id_hex": "6641df3f77df194bba3229ca91d6b08af480e8eeefc226edab92fa3483b8e96f",
+        "signature_hex": "c94e910474cd1ab510ff4a2f891f00292fc1fc76ea2aca50b6079b25de7459dcfeec2a06d916a7ea3f0d2999306c97a2533083d90af83875c990ec823da76d00"
+      },
+      "id": "deleg-003",
+      "input": {
+        "agent_seed_hex": "0600000000000000000000000000000000000000000000000000000000000000",
+        "nonce_hex": "03000000000000000000000000000000",
+        "not_after": 1767229200,
+        "not_before": 1767225600,
+        "principal_seed_hex": "0500000000000000000000000000000000000000000000000000000000000000",
+        "scope": {
+          "deny": [
+            "finance:payment:execute"
+          ],
+          "grant": [
+            "finance"
+          ]
+        }
+      }
+    },
+    {
+      "category": "delegation",
+      "description": "Sub-delegation with attenuated scope (depth 1)",
+      "expected": {
+        "chain_valid": true,
+        "root_id_hex": "3a05ef59dd232347aa1fd4f5aff739314f1b93fb7f49d5f21bc6b2b0c8e6aa5d",
+        "scope_contained": true,
+        "sub_canonical_hex": "0101017380a4b28d0b49b46e7ca1e4369949c8eb733ff90b69b3530d7e83f073900979012ebbc3db123aa602b343f36e3e16b89dc231e0310545a39ce8a7936734f8bf15000000010000000f66696e616e63653a7061796d656e740000000000000000000000006955b900000000006955c71000013a05ef59dd232347aa1fd4f5aff739314f1b93fb7f49d5f21bc6b2b0c8e6aa5d0b00000000000000000000000000000000000000",
+        "sub_id_hex": "bbcefa40bcafaf7caf04ccdcd4c213b45ab1ff8679bd1ddd45ad3fb9fd1fd2b3",
+        "sub_signature_hex": "b40a45b332e44c4468bdf3e5a9854ce1eb542412026fb00162baf0c621205f4562bb818799bbdeefa4c1c0c0d560d6284288baef181d27f9ad5ae29ca8800a0a"
+      },
+      "id": "deleg-004",
+      "input": {
+        "agent_a_seed_hex": "0b00000000000000000000000000000000000000000000000000000000000000",
+        "agent_b_seed_hex": "0c00000000000000000000000000000000000000000000000000000000000000",
+        "not_after": 1767229200,
+        "not_before": 1767225600,
+        "root_nonce_hex": "0a000000000000000000000000000000",
+        "root_principal_seed_hex": "0a00000000000000000000000000000000000000000000000000000000000000",
+        "root_scope": {
+          "deny": [],
+          "grant": [
+            "finance"
+          ]
+        },
+        "sub_nonce_hex": "0b000000000000000000000000000000",
+        "sub_scope": {
+          "deny": [],
+          "grant": [
+            "finance:payment"
+          ]
+        }
+      }
+    },
+    {
+      "category": "anchor",
+      "description": "Anchor with single state entry",
+      "expected": {
+        "canonical_bytes_hex": "010201ccfff852fc48efcc4508341574bb62d55bde5b7538025bfb0e6f08dae1b8d3074242424242424242424242424242424242424242424242424242424242424242000000010000001f68747470733a2f2f6170692e62616e6b2e636f6d2f76312f62616c616e6365000000204ca6a24eba3e24ec5198cbf43ff5797f651bb9843923dce9a72ce8b065cdb065010000000f6163636f756e745f62616c616e6365000000006955b900000000000000012c0114000000000000000000000000000000",
+        "fresh_at_t0": true,
+        "fresh_at_t0_plus_300": true,
+        "fresh_at_t0_plus_301": false,
+        "object_id_hex": "e7baa65c213e296c23217dc27e0ee94eca10036ce56c62a1f8e8dce645637f12",
+        "signature_hex": "3571fd05a8f08237eeb54c10285e86391648e72b920c3da4c9f6a314bb0081af0ccda9eb7ce39f492be48e9778670ca58a1d4764204677f795c4a8ca48481e0a"
+      },
+      "id": "anchor-001",
+      "input": {
+        "agent_seed_hex": "1400000000000000000000000000000000000000000000000000000000000000",
+        "contingency": "abort",
+        "created_at": 1767225600,
+        "delegation_id_hex": "4242424242424242424242424242424242424242424242424242424242424242",
+        "max_staleness": 300,
+        "nonce_hex": "14000000000000000000000000000000",
+        "source_uri": "https://api.bank.com/v1/balance",
+        "state_data_hex": "6163636f756e745f62616c616e63653a2431323334302e3030",
+        "state_hash_hex": "4ca6a24eba3e24ec5198cbf43ff5797f651bb9843923dce9a72ce8b065cdb065"
+      }
+    },
+    {
+      "category": "anchor",
+      "description": "Anchor with no state entries, retry contingency",
+      "expected": {
+        "canonical_bytes_hex": "0102013e55e9643a89e218d9015c1bad3826c7e25bdedaecdbd35e28f49cffb036900c010101010101010101010101010101010101010101010101010101010101010100000000000000006955b900000000000000003c0215000000000000000000000000000000",
+        "object_id_hex": "c4a98701a164dd5e9c2ef1914c3f6b8ce32f3a412ef820fef5af26cadee6c649",
+        "signature_hex": "ef636201d3d1b9be327a11636320572f595307cf208b73185b0fae6cabf476a903f8033bf18b0ee46f7433cda1ac02bd38e252374df184f214fac5b7cdfb5f0c"
+      },
+      "id": "anchor-002",
+      "input": {
+        "agent_seed_hex": "1500000000000000000000000000000000000000000000000000000000000000",
+        "contingency": "retry",
+        "created_at": 1767225600,
+        "max_staleness": 60,
+        "nonce_hex": "15000000000000000000000000000000"
+      }
+    },
+    {
+      "category": "receipt",
+      "description": "Successful receipt with single delegation chain",
+      "expected": {
+        "canonical_bytes_hex": "010301bfe35a12c9e09dcd4da128f26d7b02f913cbce54ff09a16df97295140544f225010101010101010101010101010101010101010101010101010101010101010102020202020202020202020202020202020202020202020202020202020202020000001774726176656c3a626f6f6b696e673a70757263686173650000000f666c696768745f70757263686173650000002087c98d7ff081d1d5767fdfba2563c7ecd460aa7c6de821cbbf8e95d86d2a040a0100000000006955b9780000000101010101010101010101010101010101010101010101010101010101010101011e00000000000000000000000000000000000000",
+        "object_id_hex": "cf4592d8488617f7c2494a932e78f6395f4af3b7432da81d7c6915a99dddeb4f",
+        "signature_hex": "c159a724efa356a47be921308b2fbb0317f088d6b9695f7b4405ccc3c5808ed4c2ad87eeee5bc1e543932b40a355a7d8f23b6a15f8c184fd84b47743cdb32707",
+        "type": 3,
+        "version": 1
+      },
+      "id": "receipt-001",
+      "input": {
+        "action": {
+          "description": "flight_purchase",
+          "scope_used": "travel:booking:purchase",
+          "value_hex": "87c98d7ff081d1d5767fdfba2563c7ecd460aa7c6de821cbbf8e95d86d2a040a"
+        },
+        "anchor_id_hex": "0202020202020202020202020202020202020202020202020202020202020202",
+        "delegation_id_hex": "0101010101010101010101010101010101010101010101010101010101010101",
+        "executed_at": 1767225720,
+        "executor_seed_hex": "1e00000000000000000000000000000000000000000000000000000000000000",
+        "nonce_hex": "1e000000000000000000000000000000",
+        "outcome": "success"
+      }
+    },
+    {
+      "category": "receipt",
+      "description": "Failed receipt with outcome detail",
+      "expected": {
+        "canonical_bytes_hex": "010301a07c418a770a346d49a3a7f972d94108e9f893acbea3ec34e56b42d3f5234da9101010101010101010101010101010101010101010101010101010101010101020202020202020202020202020202020202020202020202020202020202020200000001766696e616e63653a7061796d656e743a657865637574650000000d776972655f7472616e7366657200000000020100000012696e73756666696369656e745f66756e6473000000006955b93c0000000110101010101010101010101010101010101010101010101010101010101010101f00000000000000000000000000000000000000",
+        "object_id_hex": "225bd4a32791b5ae1f6a1fc94b7b2fd717dcbc9f454db1044afecd76d14eabd6",
+        "signature_hex": "ec5dc8dc626c48b08fd6050453672444e914c715556f131ccd137b140cd319e2a1220ce73556b2ce115e8a54042aabef20a29c3ae27000dce1d89dd92180ae06"
+      },
+      "id": "receipt-002",
+      "input": {
+        "executed_at": 1767225660,
+        "executor_seed_hex": "1f00000000000000000000000000000000000000000000000000000000000000",
+        "nonce_hex": "1f000000000000000000000000000000",
+        "outcome": "failure",
+        "outcome_detail": "insufficient_funds"
+      }
+    },
+    {
+      "category": "revocation",
+      "description": "Voluntary revocation",
+      "expected": {
+        "canonical_bytes_hex": "0104424242424242424242424242424242424242424242424242424242424242424200000000695661c00101d8d3e9d73a5294a04c783c03fff49e24f872e52d44d5dfeba9847c39798fb971",
+        "object_id_hex": "78367a399269ab08231071d3e27337ce8bdc26d8df09c71828f129648a5ea76e",
+        "signature_hex": "63e2084687d220259362344a9402dfdf1e5c6341f13d062dcd516967623fe035e6baad95c3b3490533cdd9c5ad80905a537f9bd101661eccdb65fd220824dd00",
+        "type": 4,
+        "version": 1
+      },
+      "id": "revoke-001",
+      "input": {
+        "delegation_id_hex": "4242424242424242424242424242424242424242424242424242424242424242",
+        "principal_seed_hex": "2800000000000000000000000000000000000000000000000000000000000000",
+        "reason": "voluntary",
+        "revoked_at": 1767268800
+      }
+    },
+    {
+      "category": "revocation",
+      "description": "Key compromise revocation",
+      "expected": {
+        "canonical_bytes_hex": "01049999999999999999999999999999999999999999999999999999999999999999000000006955b9000201f916453547be8d5d8c2221737387519c5434e8f6f16ec021a1befb798fa620ca",
+        "object_id_hex": "1959100a3acaf2362e1d9aec379772d2842189c5a26b78e490daa22af00fd24e",
+        "signature_hex": "8fae40c5310b345029b033a3ae3ab1cc2eb1f3146e38cbcfbe5b8b7d0c365017d47940f85035bbb3c0bc4e9cf5bce70c98dff9a19e9d5840c5dfc2d41b01720c"
+      },
+      "id": "revoke-002",
+      "input": {
+        "principal_seed_hex": "2900000000000000000000000000000000000000000000000000000000000000",
+        "reason": "key_compromise",
+        "revoked_at": 1767225600
+      }
+    },
+    {
+      "category": "end_to_end",
+      "description": "Complete flight booking scenario ΓÇö delegation, sub-delegation, anchor, receipt",
+      "expected": {
+        "anchor_fresh_at_execution": true,
+        "anchor_id_hex": "4b43405e3123fbb09263be2fc4d75d81c64c8dd4482401cbeecc79594cbd4dc9",
+        "anchor_signature_hex": "0fd6b4d2e761a82f0e6919efecc87dabcb47d438049f26d61aed86dc0631c34304b6a78c5b20c793f42cce5481139a25a4ea4fa930bd7fc3ef403998902af60a",
+        "delegation_chain_length": 2,
+        "receipt_id_hex": "b83419211adaf3e30df88ead9605cb5b8e5dd1600ade9b9455e4a2cecef9da08",
+        "receipt_outcome": "success",
+        "receipt_signature_hex": "e9d4561774238ebad030ba3c1d1c45b1b3c498c5f4ec6a290b566c65c0b5aca8028c8d03f63b1ee67194555ffb9ece29f923c5226bea1e21b1d4d8b79a427605",
+        "root_delegation_id_hex": "9af6252111f7e1f9b5556ce9766382291f103d0064ebdf17d2ae6e219df8985c",
+        "root_signature_hex": "4aafd55c522232cd04cc44cfd98eb9da4e2046299b61080e28b92cbb76fbe3ef611e97be9df028afbff368a2972b9e5c0edc1e991e4d46ff5a1d1ba7e8845b0b",
+        "scope_contained": true,
+        "sub_delegation_id_hex": "5d382b70eca2a817338e28e6c0c947c7071eca32f0b1154cfa57bd09df51a9d6",
+        "sub_signature_hex": "a7abb1536b4e7a7edf7940d4ef929a4867ccd75ec1dd138fe1d095c8c054a5a06c1b40c2c5a57388978219617b45fa07e3aa5f4d70385b0e4d8da2789aa90102"
+      },
+      "id": "e2e-001",
+      "input": {
+        "ai_agent_seed_hex": "3300000000000000000000000000000000000000000000000000000000000000",
+        "airline_seed_hex": "3500000000000000000000000000000000000000000000000000000000000000",
+        "human_seed_hex": "3200000000000000000000000000000000000000000000000000000000000000",
+        "payment_agent_seed_hex": "3400000000000000000000000000000000000000000000000000000000000000",
+        "price_data_hex": "666c696768742053464f2d4a464b20323032362d30342d313520243433372e3530",
+        "timestamp_base": 1767225600
+      }
+    },
+    {
+      "category": "format",
+      "description": "Magic bytes and type codes for all object types",
+      "expected": {
+        "magic_ascii": "ATTS",
+        "magic_hex": "41545453",
+        "type_codes": {
+          "anchor": 2,
+          "delegation": 1,
+          "receipt": 3,
+          "revocation": 4
+        },
+        "version": 1
+      },
+      "id": "format-001"
+    }
+  ]
+}
