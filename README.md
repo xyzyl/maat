@@ -228,4 +228,91 @@ See [SPEC.md](./SPEC.md) for the full protocol specification.
 
 ## License
 
-Licensed under either of Apache License, Version 2.0 or MIT License, at your option.
+This project uses a dual-license model designed to support both
+open collaboration and long-term ecosystem sustainability.
+
+### Protocol Specification
+
+Protocol specifications and documentation are licensed under:
+
+- CC BY 4.0
+
+This allows anyone to implement, study, and build on the protocol,
+including commercial implementations, provided attribution is given.
+
+### Reference Implementation
+
+The reference implementation and associated source code are licensed under:
+
+- GNU Affero General Public License v3.0 (AGPLv3)
+
+If you modify the software and provide it as a network service,
+you must make the modified source code available under the AGPLv3.
+
+### Commercial Licensing
+
+Commercial licenses are available for organizations that wish to:
+
+- use the software in proprietary systems
+- offer closed-source hosted services
+- embed the implementation commercially
+- avoid AGPL obligations
+
+For licensing inquiries:
+
+[unavailable at the moment]
+
+See the LICENSE file for additional details.
+
+# Trademark Policy
+
+MAAT, associated logos, and related branding are trademarks
+of MAAT group.
+
+The open source licenses used by this project apply to source code
+and documentation only and do not grant trademark rights.
+
+## Permitted Use
+
+You may use the trademarks to:
+
+- reference the project factually
+- describe compatibility
+- discuss or review the project
+- identify implementations of the protocol
+
+Examples:
+
+- "Compatible with MAAT"
+- "Built on the MAAT protocol"
+
+## Prohibited Use
+
+You may not use the trademarks:
+
+- to imply endorsement or official affiliation
+- for modified forks presented as official releases
+- in deceptive or confusing ways
+- in ways that harm the project's reputation
+- as part of another product or company name without permission
+
+## Forks and Modified Versions
+
+You may fork and modify the source code under the applicable licenses,
+but modified versions must not be presented as the official project.
+
+## Contact
+
+For trademark or branding inquiries:
+
+[unavailable at the moment]
+
+## Licensing of Contributions
+
+By submitting a contribution to this project, you agree that your
+contribution may be distributed under:
+
+- the project's open source licenses
+- the project's commercial licensing terms
+
+unless otherwise agreed in writing.
