@@ -1,8 +1,8 @@
 # MAAT Protocol Specification
 
-**Version**: 0.1.1  
+**Version**: 0.3.0  
 **Status**: Draft  
-**Date**: 2026-04-13  
+**Date**: 2026-05-09  
 
 ---
 
@@ -183,7 +183,7 @@ Constraints are inherited: a sub-delegation inherits all parent constraints and 
 
 Verifiers MUST enforce constraints as follows:
 
-- **`max_value`**: Application-specific. The executing system is expected to enforce value limits at action time. The verifier confirms the constraint is present and inherited but does not interpret the value.
+- **`max_value`**: The action request MUST include a `value_claim` (see §8.1.1) when a `max_value` constraint is present anywhere in the delegation chain. If `value_claim` is absent, REJECT (fail closed). If present, the verifier MUST confirm: (a) `value_claim.currency` equals the constraint's `currency`, (b) `value_claim.decimals` equals the constraint's `decimals`, and (c) `value_claim.amount` does not exceed the constraint's `amount`. Any mismatch or excess MUST cause rejection. The verifier does NOT additionally enforce that the executor's actual charge equals the claim — that match is the executing system's responsibility (see §6.2 on `Action.value`).
 - **`max_rate`**: The verifier MUST maintain a sliding-window counter per delegation and reject requests that exceed the rate. Timestamps outside the window MUST be pruned.
 - **`domain_allow`**: The action request MUST include the target domain. If the domain is not in the allow list, REJECT. If no domain is provided in the request, REJECT (fail closed).
 - **`domain_deny`**: The action request MUST include the target domain. If the domain is in the deny list, REJECT. If no domain is provided, REJECT (fail closed).
@@ -368,15 +368,53 @@ An action request is the bundle submitted to an executing system:
 
 ```
 ActionRequest = {
-  delegation:       Delegation,        // leaf delegation
-  delegation_chain: []Delegation,      // full chain, root-to-leaf
+  delegation:       Delegation,            // leaf delegation
+  delegation_chain: []Delegation,          // full chain, root-to-leaf
   anchor:           Anchor,
-  action_scope:     ScopeAtom,         // what the agent wants done
-  domain:           string (optional)  // target domain for constraint enforcement
+  action_scope:     ScopeAtom,             // what the agent wants done
+  domain:           string (optional),     // target domain for constraint enforcement
+  value_claim:      ValueClaim (optional), // structured commitment to a per-action value (§8.1.1)
+  action_value:     bytes (optional)       // opaque bytes baked into receipt (§8.1.2)
 }
 ```
 
 The `domain` field is required when the delegation chain contains `domain_allow` or `domain_deny` constraints. If such constraints are present and no domain is provided, the request MUST be rejected (fail closed).
+
+The `value_claim` field is required when the delegation chain contains a `max_value` constraint. If such a constraint is present and no `value_claim` is provided, the request MUST be rejected (fail closed).
+
+The `action_value` field is optional. When present, executors MUST copy it verbatim into the issued receipt's `Action.value` field. When absent, executors MAY choose what to put in `Action.value`; the convention established by reference implementations is to JSON-encode `value_claim` if present, else write empty bytes.
+
+#### 8.1.1 ValueClaim
+
+A `ValueClaim` represents the agent's structured commitment to the per-action value being authorized. It carries three fields:
+
+```
+ValueClaim = {
+  currency: string,    // ISO 4217-ish; opaque to the protocol
+  amount:   uint64,    // integer amount in minor units
+  decimals: uint8      // number of decimal places implied by `amount`
+}
+```
+
+`currency`, `amount`, and `decimals` together specify a single monetary value. For example, `{currency: "USD", amount: 1999, decimals: 2}` represents $19.99 USD. The protocol does not interpret `currency`; it compares strings byte-for-byte against the corresponding `max_value` constraint. `decimals` is part of the comparison so that integrators cannot accidentally compare different scales (e.g., a constraint specifying `amount: 1999, decimals: 2` and a claim specifying `amount: 199900, decimals: 4` represent the same monetary value but MUST NOT compare equal — `decimals` mismatch is a rejection).
+
+Verifiers MUST NOT auto-convert between currencies or decimal scales.
+
+The agent is responsible for binding the claim to the action it is requesting. The executing system is responsible for confirming the receipt's eventual `Action.value` matches the claim — this is the layered enforcement that makes value-bounded delegation cryptographically meaningful end-to-end.
+
+#### 8.1.2 ActionValue
+
+`action_value` is opaque to the protocol verifier. It exists to let agents commit to **arbitrary structured data** about the action being requested — recipient address lists, deploy targets, refund order IDs, query result hashes, anything an integrator's resource needs to inspect downstream. The protocol does not prescribe a shape; the SDK and integrator agree on encoding (JSON, CBOR, MessagePack, custom).
+
+Executors that mint receipts MUST handle `action_value` as follows:
+
+1. If `action_value` is present in the request, the executor MUST copy its bytes verbatim into `Receipt.action.value` of the issued receipt. The executor MUST NOT modify, re-encode, or interpret the bytes.
+2. If `action_value` is absent and `value_claim` is present, the established convention is to JSON-encode `value_claim` and place those bytes into `Receipt.action.value`. This is a convention, not a protocol requirement.
+3. If both are absent, `Receipt.action.value` is empty bytes.
+
+`action_value` and `value_claim` serve different purposes: `value_claim` is an enforcement input consumed by the verifier (for `max_value` checks); `action_value` is a commitment passed through to the resource. Both may be present in the same request. When both are present, `action_value` determines `Receipt.action.value` and `value_claim` is still consulted for `max_value` enforcement.
+
+The verifier does NOT validate `action_value`. The resource is responsible for parsing it and matching it against its own state. This matches the layered-enforcement pattern described in §8.1.1: the protocol enforces what's signed; the resource enforces what's actual.
 
 ### 8.2 Mandatory Verification
 
@@ -386,7 +424,7 @@ An executing system receiving an ActionRequest MUST:
 2. Validate scope containment between each consecutive pair of delegations in the chain.
 3. Verify the anchor (§5.3), including future-timestamp rejection.
 4. Confirm the requested action's scope is contained by the leaf delegation's scope.
-5. Enforce all constraints (§4.2.1).
+5. Enforce all constraints (§4.2.1). Note specifically: `max_value` requires `value_claim` and `domain_allow`/`domain_deny` require `domain`. Missing required fields → REJECT.
 6. Confirm anchor freshness: `anchor.created_at + anchor.max_staleness >= now`.
 7. Check revocation status of every delegation in the chain.
 8. Check for replay (§8.4).

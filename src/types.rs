@@ -151,6 +151,24 @@ pub struct Action {
     pub value: Vec<u8>,
 }
 
+/// Structured value claim (Slice 7).
+///
+/// When a delegation carries a `MaxValue` constraint, the agent submits
+/// this alongside its verify request to commit to a specific value. The
+/// verifier compares the claim against the constraint; mismatched
+/// currency, mismatched decimals, or claim.amount > constraint.amount
+/// all fail closed.
+///
+/// This is signed into the receipt via the action description bytes
+/// when the executor builds the receipt, giving auditors a verifiable
+/// record of what the agent claimed at action time.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ValueClaim {
+    pub currency: String,
+    pub amount: u64,
+    pub decimals: u8,
+}
+
 /// Metadata map
 pub type Metadata = std::collections::BTreeMap<String, String>;
 

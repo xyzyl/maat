@@ -273,6 +273,8 @@ mod edge_case_tests {
             anchor: anchor_a,
             action_scope: "service:read".into(),
             domain: None,
+            value_claim: None,
+            action_value: None,
         };
         ctx.verify_action_request(&req_a, t).expect("agent A ok");
 
@@ -286,6 +288,8 @@ mod edge_case_tests {
             anchor: anchor_b,
             action_scope: "service:write".into(),
             domain: None,
+            value_claim: None,
+            action_value: None,
         };
         ctx.verify_action_request(&req_b, t).expect("agent B unaffected");
 
@@ -297,6 +301,8 @@ mod edge_case_tests {
             anchor: anchor_a2,
             action_scope: "service:read".into(),
             domain: None,
+            value_claim: None,
+            action_value: None,
         };
         assert!(matches!(ctx.verify_action_request(&req_a2, t), Err(MaatError::Revoked)));
     }
@@ -409,6 +415,8 @@ mod edge_case_tests {
             anchor,
             action_scope: "test:action".into(),
             domain: None,
+            value_claim: None,
+            action_value: None,
         };
 
         assert!(matches!(

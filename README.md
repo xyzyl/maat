@@ -51,6 +51,15 @@ ctx.verify_action_request(&ActionRequest {
     anchor: anchor.clone(),
     action_scope: "finance:payment:execute".into(),
     domain: None,
+    // The delegation carries a MaxValue constraint, so the agent MUST
+    // include a structured value_claim. Currency and decimals must
+    // match the constraint exactly; amount must be at or below it.
+    value_claim: Some(ValueClaim {
+        currency: "USD".into(),
+        amount: 12340, // $123.40 — well under the $500 cap
+        decimals: 2,
+    }),
+    action_value: None,
 }, now().unwrap()).expect("authorized");
 
 // 4. Receipt: executor certifies what happened

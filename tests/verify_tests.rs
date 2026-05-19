@@ -52,6 +52,8 @@ mod verify_tests {
             anchor,
             action_scope: "test:action".into(),
             domain: None,
+            value_claim: None,
+            action_value: None,
         };
 
         ctx.verify_action_request(&req, t).expect("should pass");
@@ -70,6 +72,8 @@ mod verify_tests {
             anchor,
             action_scope: "test:action:sub".into(),
             domain: None,
+            value_claim: None,
+            action_value: None,
         };
 
         ctx.verify_action_request(&req, t).expect("descendant scope should pass");
@@ -92,6 +96,8 @@ mod verify_tests {
             anchor,
             action_scope: "admin:delete".into(), // not permitted
             domain: None,
+            value_claim: None,
+            action_value: None,
         };
 
         assert!(matches!(
@@ -113,6 +119,8 @@ mod verify_tests {
             anchor,
             action_scope: "test:action".into(), // parent, not child
             domain: None,
+            value_claim: None,
+            action_value: None,
         };
 
         assert!(matches!(
@@ -139,6 +147,8 @@ mod verify_tests {
             anchor,
             action_scope: "test:action".into(),
             domain: None,
+            value_claim: None,
+            action_value: None,
         };
 
         assert!(matches!(
@@ -162,6 +172,8 @@ mod verify_tests {
             anchor,
             action_scope: "test:action".into(),
             domain: None,
+            value_claim: None,
+            action_value: None,
         };
 
         assert!(matches!(
@@ -187,6 +199,8 @@ mod verify_tests {
             anchor,
             action_scope: "test:action".into(),
             domain: None,
+            value_claim: None,
+            action_value: None,
         };
 
         // Verify 5+ minutes later when anchor is stale
@@ -221,6 +235,8 @@ mod verify_tests {
             anchor,
             action_scope: "test:action".into(),
             domain: None,
+            value_claim: None,
+            action_value: None,
         };
 
         assert!(matches!(
@@ -253,6 +269,8 @@ mod verify_tests {
             anchor,
             action_scope: "test:action".into(),
             domain: None,
+            value_claim: None,
+            action_value: None,
         };
 
         ctx.verify_action_request(&req, t).expect("within constraint should pass");
@@ -275,6 +293,8 @@ mod verify_tests {
             anchor,
             action_scope: "test:action".into(),
             domain: None,
+            value_claim: None,
+            action_value: None,
         };
 
         ctx.verify_action_request(&req, t).expect("first pass");
@@ -298,6 +318,8 @@ mod verify_tests {
             anchor: anchor1,
             action_scope: "test:action".into(),
             domain: None,
+            value_claim: None,
+            action_value: None,
         };
         ctx.verify_action_request(&req1, t).expect("first ok");
 
@@ -309,6 +331,8 @@ mod verify_tests {
             anchor: anchor2,
             action_scope: "test:action".into(),
             domain: None,
+            value_claim: None,
+            action_value: None,
         };
         ctx.verify_action_request(&req2, t).expect("second ok — different nonce");
     }
@@ -332,6 +356,8 @@ mod verify_tests {
             anchor,
             action_scope: "test:action".into(),
             domain: None,
+            value_claim: None,
+            action_value: None,
         };
 
         assert!(matches!(
@@ -369,6 +395,8 @@ mod verify_tests {
             anchor,
             action_scope: "test".into(),
             domain: None,
+            value_claim: None,
+            action_value: None,
         };
 
         // Should fail because root in chain is revoked
@@ -465,6 +493,8 @@ mod verify_tests {
             anchor,
             action_scope: "test:action".into(),
             domain: Some("api.example.com".into()),
+            value_claim: None,
+            action_value: None,
         };
 
         ctx.verify_action_request(&req, t).expect("matching domain should pass");
@@ -496,6 +526,8 @@ mod verify_tests {
             anchor,
             action_scope: "test:action".into(),
             domain: Some("evil.com".into()),
+            value_claim: None,
+            action_value: None,
         };
 
         assert!(matches!(
@@ -530,6 +562,8 @@ mod verify_tests {
             anchor,
             action_scope: "test:action".into(),
             domain: None, // no domain!
+            value_claim: None,
+            action_value: None,
         };
 
         assert!(matches!(
@@ -564,6 +598,8 @@ mod verify_tests {
             anchor,
             action_scope: "test:action".into(),
             domain: None,
+            value_claim: None,
+            action_value: None,
         };
 
         assert!(matches!(
@@ -600,6 +636,8 @@ mod verify_tests {
             anchor: anchor1,
             action_scope: "test:action".into(),
             domain: None,
+            value_claim: None,
+            action_value: None,
         };
         ctx.verify_action_request(&req1, t).expect("first ok");
 
@@ -611,6 +649,8 @@ mod verify_tests {
             anchor: anchor2,
             action_scope: "test:action".into(),
             domain: None,
+            value_claim: None,
+            action_value: None,
         };
         ctx.verify_action_request(&req2, t).expect("second ok");
 
@@ -622,6 +662,8 @@ mod verify_tests {
             anchor: anchor3,
             action_scope: "test:action".into(),
             domain: None,
+            value_claim: None,
+            action_value: None,
         };
         assert!(matches!(
             ctx.verify_action_request(&req3, t),

@@ -117,6 +117,14 @@ mod tests {
             anchor: payment_anchor.clone(),
             action_scope: "travel:booking:purchase".into(),
             domain: None,
+            // The agent claims the confirmed flight price ($437.50). The
+            // sub-delegation's MaxValue cap is $500.00, so this is within.
+            value_claim: Some(ValueClaim {
+                currency: "USD".into(),
+                amount: 43750,
+                decimals: 2,
+            }),
+            action_value: None,
         };
 
         ctx.verify_action_request(&action_request, now)
@@ -270,6 +278,8 @@ mod tests {
             anchor: anchor.clone(),
             action_scope: "test:action".into(),
             domain: None,
+            value_claim: None,
+            action_value: None,
         };
 
         // First time: ok

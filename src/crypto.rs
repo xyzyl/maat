@@ -50,6 +50,14 @@ impl Keypair {
         }
     }
 
+    /// Return the 32-byte secret seed.
+    ///
+    /// Used by long-lived agents to persist their identity across
+    /// restarts. Caller is responsible for protecting the seed at rest.
+    pub fn secret_seed(&self) -> [u8; 32] {
+        self.signing_key.to_bytes()
+    }
+
 }
 
 impl Signer for Keypair {

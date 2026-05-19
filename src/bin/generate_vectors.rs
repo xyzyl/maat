@@ -783,8 +783,8 @@ fn main() {
         "category": "format",
         "description": "Magic bytes and type codes for all object types",
         "expected": {
-            "magic_hex": "41545453",
-            "magic_ascii": "ATTS",
+            "magic_hex": "4D414154",
+            "magic_ascii": "MAAT",
             "type_codes": {
                 "delegation": 1,
                 "anchor": 2,
